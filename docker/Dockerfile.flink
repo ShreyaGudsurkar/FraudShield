@@ -1,0 +1,31 @@
+FROM flink:1.18.1-java11
+
+USER root
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 python3-pip wget curl unzip \
+    && ln -sf /usr/bin/python3 /usr/bin/python \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/fraudshield
+
+COPY requirements-flink.txt /tmp/requirements-flink.txt
+RUN pip3 install --no-cache-dir -r /tmp/requirements-flink.txt
+
+RUN cd /opt/flink/opt/python \
+    && unzip -q pyflink.zip \
+    && unzip -q py4j-0.10.9.7-src.zip \
+    && unzip -q cloudpickle-2.2.0-src.zip \
+    && chmod +x pyflink/bin/*.sh
+
+RUN wget -q -O /opt/flink/lib/flink-connector-kafka-3.2.0-1.18.jar \
+    https://repo.maven.apache.org/maven2/org/apache/flink/flink-connector-kafka/3.2.0-1.18/flink-connector-kafka-3.2.0-1.18.jar \
+    && wget -q -O /opt/flink/lib/flink-connector-base-1.18.1.jar \
+    https://repo.maven.apache.org/maven2/org/apache/flink/flink-connector-base/1.18.1/flink-connector-base-1.18.1.jar \
+    && wget -q -O /opt/flink/lib/kafka-clients-3.4.0.jar \
+    https://repo.maven.apache.org/maven2/org/apache/kafka/kafka-clients/3.4.0/kafka-clients-3.4.0.jar
+
+ENV PYTHONPATH=/opt/flink/opt/python:/opt/fraudshield
+ENV FLINK_KAFKA_CONNECTOR_JAR=/opt/flink/lib/flink-connector-kafka-3.2.0-1.18.jar
+
+USER flink

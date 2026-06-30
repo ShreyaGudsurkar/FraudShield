@@ -1,0 +1,2 @@
+
+"""Flink streaming job package."""

@@ -1,0 +1,10 @@
+# GCP overrides for Compute Engine deployment.
+
+services:
+  kafka:
+    environment:
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://${EXTERNAL_IP:-localhost}:9092,PLAINTEXT_INTERNAL://kafka:29092
+
+  streamlit:
+    environment:
+      FASTAPI_URL: http://fastapi:8000

@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Data (download from Kaggle; too large for git)
+data/*.csv
+data/*.zip
+
+# Terraform secrets and state
+terraform/gcp/terraform.tfvars
+terraform/gcp/.terraform/
+terraform/gcp/*.tfstate
+terraform/gcp/*.tfstate.*
+terraform/gcp/crash.log
+terraform/gcp/override.tf
+terraform/gcp/override.tf.json
+terraform/gcp/*_override.tf
+terraform/gcp/*_override.tf.json
+
+# GCP runtime logs on VM sync artifacts
+logs/

@@ -1,0 +1,2 @@
+
+"""PaySim streaming helpers."""
